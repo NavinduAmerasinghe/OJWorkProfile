@@ -1,0 +1,209 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Modern professional palette — improved contrast */
+    --background: 210 20% 98%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    /* Green-teal primary */
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray secondary */
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 220 20% 14%;
+
+    /* Muted — darker text for readability */
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 40%;
+
+    /* Accent */
+    --accent: 220 14% 94%;
+    --accent-foreground: 220 20% 14%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    /* Category tag tokens */
+    --tag-hospitality-bg: 24 100% 96%;
+    --tag-hospitality-text: 21 90% 38%;
+    --tag-cleaning-bg: 214 100% 97%;
+    --tag-cleaning-text: 224 76% 48%;
+    --tag-delivery-bg: 152 81% 96%;
+    --tag-delivery-text: 162 83% 25%;
+    --tag-warehouse-bg: 220 14% 95%;
+    --tag-warehouse-text: 218 15% 25%;
+
+    /* Typography */
+    --font-display: 'Libre Baskerville', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 20% 14% / 0.07);
+    --shadow-card: 0 8px 30px -8px hsl(220 20% 14% / 0.1);
+
+    /* Sidebar defaults */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 14%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 94%;
+    --sidebar-accent-foreground: 220 20% 14%;
+    --sidebar-border: 220 13% 87%;
+    --sidebar-ring: 160 84% 39%;
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 220 14% 92%;
+
+    --card: 220 15% 12%;
+    --card-foreground: 220 14% 92%;
+
+    --popover: 220 15% 12%;
+    --popover-foreground: 220 14% 92%;
+
+    --primary: 160 72% 45%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 13% 16%;
+    --secondary-foreground: 220 14% 85%;
+
+    --muted: 220 13% 16%;
+    --muted-foreground: 220 9% 55%;
+
+    --accent: 220 13% 16%;
+    --accent-foreground: 220 14% 92%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 160 72% 45%;
+
+    --tag-hospitality-bg: 24 50% 15%;
+    --tag-hospitality-text: 24 80% 65%;
+    --tag-cleaning-bg: 214 50% 15%;
+    --tag-cleaning-text: 214 70% 65%;
+    --tag-delivery-bg: 152 50% 12%;
+    --tag-delivery-text: 160 60% 55%;
+    --tag-warehouse-bg: 220 13% 16%;
+    --tag-warehouse-text: 220 9% 65%;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 220 14% 92%;
+    --sidebar-primary: 160 72% 45%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 13% 16%;
+    --sidebar-accent-foreground: 220 14% 85%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 160 72% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
